@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LongMethod:createModule.main.kts:fun createModules</ID>
+    <ID>PackageName:createModule.main.kts:package scripts.`create-module`</ID>
+    <ID>PackageName:internal-template.gradle.kts:package scripts.`create-module`</ID>
+    <ID>PackageName:public-template.gradle.kts:package scripts.`create-module`</ID>
+    <ID>PackageNaming:createModule.main.kts:package scripts.`create-module`</ID>
+    <ID>PackageNaming:internal-template.gradle.kts:package scripts.`create-module`</ID>
+    <ID>PackageNaming:public-template.gradle.kts:package scripts.`create-module`</ID>
+  </CurrentIssues>
+</SmellBaseline>
