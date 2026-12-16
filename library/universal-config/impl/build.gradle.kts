@@ -1,9 +1,8 @@
-
 plugins {
     alias(libs.plugins.minirogue.build.logic)
 }
 
-dependencies{
+dependencies {
     // TODO fix impl -> impl
     implementation(projects.library.detekt.impl)
     implementation(projects.library.common.api)

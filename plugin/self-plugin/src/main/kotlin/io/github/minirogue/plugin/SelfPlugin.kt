@@ -1,8 +1,13 @@
 package io.github.minirogue.plugin
 
+import configuration.configureJvm
+import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.withType
+import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 
 public class SelfPlugin : Plugin<Project> {
@@ -13,7 +18,10 @@ public class SelfPlugin : Plugin<Project> {
                 apply("org.gradle.maven-publish")
             }
 
-            val conventionExtension = extensions.create(
+            group = "io.github.minirogue"
+            version = providers.gradleProperty("minirogue.version")
+
+            extensions.create(
                 "minirogue",
                 ConventionExtension::class.java,
                 target,
@@ -37,12 +45,28 @@ public class SelfPlugin : Plugin<Project> {
                     AddScriptsTaskConfiguration(scriptsDirectory),
                 ),
             )
-//            configureJvm()
-//            tasks.named { it == CI_CHECK_TASK } {
-//                dependsOn("test")
-//            }
+
+            tasks.named { it == CI_CHECK_TASK }.configureEach {
+                dependsOn("test")
+                dependsOn("build")
+                dependsOn("publishToMavenLocal")
+            }
+            configureJvm()
+            tasks.withType<Test> { useJUnitPlatform() }
         }
     }
 }
 
-public open class ConventionExtension(private val project: Project)
+public open class ConventionExtension(private val project: Project) {
+    public fun registerPlugin(pluginName: String, pluginIdEnding: String, implementationClass: String): Unit =
+        with(project) {
+            extensions.configure<GradlePluginDevelopmentExtension> {
+                plugins {
+                    register(pluginName) {
+                        id = "$group.plugins.$pluginIdEnding"
+                        this.implementationClass = implementationClass
+                    }
+                }
+            }
+        }
+}

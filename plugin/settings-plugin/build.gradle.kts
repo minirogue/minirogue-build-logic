@@ -1,32 +1,14 @@
 plugins {
     alias(libs.plugins.minirogue.build.logic)
-//    `kotlin-dsl`
-//    `maven-publish`
-    alias(libs.plugins.gradle.publish)
 }
-
-group = "io.github.minirogue"
-version = findProperty("minirogue.version") as String
-
-
-
-java {
-    sourceCompatibility = JavaVersion.toVersion(libs.versions.java.get())
-    targetCompatibility = JavaVersion.toVersion(libs.versions.java.get())
-}
-
-tasks.test {
-    useJUnitPlatform()
-}
-
 
 
 dependencies {
     implementation(libs.develocity.gradlePlugin)
     implementation(libs.foojayResolver.gradlePlugin)
-
 }
 
+// TODO add configuration to SelfPlugin for registering plugins
 gradlePlugin {
     plugins {
         register("settings") {
@@ -34,10 +16,4 @@ gradlePlugin {
             implementationClass = "io.github.minirogue.plugin.SettingsConventionPlugin"
         }
     }
-}
-
-tasks.named("ciChecks") {
-    description = "Run all checks for CI"
-    dependsOn("build")
-    dependsOn("publishToMavenLocal")
 }
