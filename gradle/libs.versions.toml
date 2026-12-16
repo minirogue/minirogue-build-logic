@@ -14,6 +14,8 @@ metro = "1.6.0" # https://github.com/ZacSweers/metro/releases
 room = "2.8.5" # https://developer.android.com/jetpack/androidx/releases/room
 serialization = "1.13.0" # https://github.com/Kotlin/kotlinx.serialization/releases
 truth = "1.4.5"
+gradleKotlinDsl = "6.8.2"
+minirogueBuildLogic = "0.4.1-local"
 
 [libraries]
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
@@ -34,5 +36,5 @@ serialization-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-se
 truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
 
 [plugins]
-detekt = { id = "dev.detekt", version.ref = "detekt" }
 gradle-publish = { id = "com.gradle.plugin-publish", version.ref = "gradlePublish" }
+minirogue-build-logic= {id = "io.github.minirogue.plugins.self", version.ref = "minirogueBuildLogic"}

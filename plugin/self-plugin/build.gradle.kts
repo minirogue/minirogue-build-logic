@@ -1,10 +1,28 @@
 plugins {
-    `kotlin-dsl`
-    `maven-publish`
+        alias(libs.plugins.minirogue.build.logic)
+//    `kotlin-dsl`
+//    `maven-publish`
+    alias(libs.plugins.gradle.publish)
 }
 
 group = "io.github.minirogue"
-version = providers.gradleProperty("minirogue.version").get()
+version = findProperty("minirogue.version") as String
+
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(libs.versions.java.get())
+    targetCompatibility = JavaVersion.toVersion(libs.versions.java.get())
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+
+dependencies {
+    implementation(libs.kotlin.gradlePlugin)
+    implementation(projects.library.universalConfig.impl)
+}
 
 gradlePlugin {
     plugins {
@@ -15,13 +33,8 @@ gradlePlugin {
     }
 }
 
-
-dependencies {
-    implementation(libs.kotlin.gradlePlugin)
-}
-
-tasks.register("ciChecks") {
-    description = "Run all checks for CI"
-    dependsOn("build")
-    dependsOn("publishToMavenLocal")
-}
+//tasks.register("ciChecks") {
+//    description = "Run all checks for CI"
+//    dependsOn("build")
+//    dependsOn("publishToMavenLocal")
+//}

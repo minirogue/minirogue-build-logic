@@ -2,10 +2,7 @@ package io.github.minirogue.plugin
 
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.configure
-import org.gradle.kotlin.dsl.withType
-import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 
 public class SelfPlugin : Plugin<Project> {
@@ -16,8 +13,11 @@ public class SelfPlugin : Plugin<Project> {
                 apply("org.gradle.maven-publish")
             }
 
-            group = "io.github.minirogue"
-            version = providers.gradleProperty("minirogue.version").get()
+            val conventionExtension = extensions.create(
+                "minirogue",
+                ConventionExtension::class.java,
+                target,
+            )
 
             extensions.configure<KotlinJvmProjectExtension> {
                 explicitApiWarning()
@@ -27,7 +27,9 @@ public class SelfPlugin : Plugin<Project> {
             }
 
             val scriptsDirectory = objects.directoryProperty().apply {
-                set(rootProject.layout.projectDirectory.dir("scripts"))
+                set(
+                    rootProject.layout.projectDirectory.dir("scripts"),
+                )
             }
             applyUniversalConfigurations(
                 UniversalConfiguration(
@@ -35,36 +37,12 @@ public class SelfPlugin : Plugin<Project> {
                     AddScriptsTaskConfiguration(scriptsDirectory),
                 ),
             )
-            configureJvm()
-
-
-            tasks.named { it == CI_CHECK_TASK }.configureEach {
-                dependsOn("test")
-                dependsOn("build")
-                dependsOn("publishToMavenLocal")
-            }
-            tasks.withType<Test> { useJUnitPlatform() }
-
-            extensions.create(
-                "minirogue",
-                ConventionExtension::class.java,
-                target,
-            )
-
+//            configureJvm()
+//            tasks.named { it == CI_CHECK_TASK } {
+//                dependsOn("test")
+//            }
         }
     }
 }
 
-public open class ConventionExtension(private val project: Project) {
-    public fun registerPlugin(pluginName: String, pluginIdEnding: String, implementationClass: String): Unit =
-        with(project) {
-            extensions.configure<GradlePluginDevelopmentExtension> {
-                plugins {
-                    register(pluginName) {
-                        id = "$group.plugins.$pluginIdEnding"
-                        this.implementationClass = implementationClass
-                    }
-                }
-            }
-        }
-}
+public open class ConventionExtension(private val project: Project)

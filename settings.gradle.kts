@@ -1,3 +1,10 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenLocal()
+    }
+}
+
 dependencyResolutionManagement {
     repositories {
         google()
@@ -8,20 +15,16 @@ dependencyResolutionManagement {
 
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-    id("com.gradle.develocity") version "4.6.1"
+    id("io.github.minirogue.plugins.settings") version "0.4.1-local"
 }
 
-develocity {
-    buildScan {
-        termsOfUseUrl.set("https://gradle.com/help/legal-terms-of-use")
-        termsOfUseAgree.set("yes")
-        publishing.onlyIf { true }
-    }
-}
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 rootProject.name = "minirogue-build-logic"
 
+include(":plugin:settings-plugin")
 include(":plugin:self-plugin")
-include(":plugins:collected-plugins")
-include(":plugins:settings-plugin")
+include(":plugin:collected-plugins")
+include(":library:detekt:impl")
+include(":library:common:api")
+include(":library:universal-config:impl")
