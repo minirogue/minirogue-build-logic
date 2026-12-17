@@ -22,5 +22,6 @@ develocity {
 
 rootProject.name = "minirogue-build-logic"
 
-include(":plugins:settings-plugin")
+include(":plugin:self-plugin")
 include(":plugins:collected-plugins")
+include(":plugins:settings-plugin")
