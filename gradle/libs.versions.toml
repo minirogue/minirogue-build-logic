@@ -10,7 +10,7 @@ java = "21"
 kotlinLang = "2.5.0" # https://kotlinlang.org/docs/releases.html#release-details
 ksp = "2.3.15" # https://github.com/google/ksp/releases
 metro = "1.6.0" # https://github.com/ZacSweers/metro/releases
-minirogueBuildLogic = "0.4.1"
+minirogueBuildLogic = "0.4.2-local"
 room = "2.8.5" # https://developer.android.com/jetpack/androidx/releases/room
 serialization = "1.13.0" # https://github.com/Kotlin/kotlinx.serialization/releases
 truth = "1.4.5"
@@ -21,7 +21,6 @@ compose-compilerGradlePlugin = { group = "org.jetbrains.kotlin", name = "compose
 compose-gradlePlugin = { group = "org.jetbrains.compose", name = "compose-gradle-plugin", version.ref = "composeMultiplatform" }
 compose-hotReloadGradlePlugin = { group = "org.jetbrains.compose.hot-reload", name = "hot-reload-gradle-plugin", version.ref = "hotReload" }
 compose-material3 = { group = "org.jetbrains.compose.material3", name = "material3", version.ref = "composeMaterial3" }
-detekt-formatting = { group = "dev.detekt", name = "detekt-rules-ktlint-wrapper", version.ref = "detekt" }
 detekt-gradlePlugin = { group = "dev.detekt", name = "detekt-gradle-plugin", version.ref = "detekt" }
 develocity-gradlePlugin = { group = "com.gradle", name = "develocity-gradle-plugin", version.ref = "develocity" }
 foojayResolver-gradlePlugin = { group = "org.gradle.toolchains.foojay-resolver", name = "org.gradle.toolchains.foojay-resolver.gradle.plugin", version.ref = "foojay" }
