@@ -11,7 +11,8 @@ minirogue {
 }
 
 dependencies {
-    implementation(libs.kotlin.gradlePlugin)
+    compileOnly(libs.kotlin.gradlePlugin)
+
     implementation(projects.library.universalConfig.universalConfigImpl)
     implementation(projects.library.common.commonApi)
     implementation(projects.library.jvm.jvmImpl)

@@ -7,17 +7,11 @@ import ext.addToMinirogueCheck
 import ext.generateProjectNamespace
 import ext.getDateAsVersionName
 import io.github.plugin.task.CI_CHECK_TASK
-import io.github.plugin.task.MINIROGUE_TASK_GROUP
 import org.gradle.api.JavaVersion
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-import org.jetbrains.kotlin.konan.file.File
-import task.CreateVersionCodeFileTask
-import task.GetGitCommitNumberTask
 import versions.JAVA_VERSION
-import java.io.File
-import java.io.IOException
 
 private const val MIN_SDK = 24
 private const val COMPILE_SDK = 37
