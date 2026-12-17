@@ -8,16 +8,10 @@ minirogue {
     registerPlugin("jvmApp", "jvm.app", "plugin.JvmAppConventionPlugin")
 }
 
-group = "io.github.minirogue"
-version = providers.gradleProperty("minirogue.version").get()
-kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-Xcontext-parameters")
-    }
-}
-
-
 dependencies {
+    compileOnly(libs.compose.material3)
+    compileOnly(libs.serialization.core)
+
     implementation(libs.android.gradlePlugin)
     implementation(libs.compose.compilerGradlePlugin)
     implementation(libs.compose.gradlePlugin)
@@ -33,9 +27,6 @@ dependencies {
     implementation(projects.library.detekt.detektImpl)
     implementation(projects.library.jvm.jvmImpl)
     implementation(projects.library.universalConfig.universalConfigImpl)
-
-    compileOnly(libs.serialization.core)
-    compileOnly(libs.compose.material3)
 
     testImplementation("org.jetbrains.kotlin:kotlin-test")
     testImplementation("org.junit.jupiter:junit-jupiter")

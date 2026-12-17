@@ -4,15 +4,6 @@ plugins {
     alias(libs.plugins.minirogue.build.logic)
 }
 
-group = "io.github.minirogue.library"
-version = providers.gradleProperty("minirogue.version").get()
-kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-Xcontext-parameters")
-    }
-}
-
-
 // Add versions to this library's source code
 val generatedVersionSourceDir =
     layout.buildDirectory.dir("generated${File.separator}source${File.separator}versions")
