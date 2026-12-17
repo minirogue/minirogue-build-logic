@@ -10,12 +10,12 @@ import org.gradle.api.JavaVersion
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-import org.jetbrains.kotlin.konan.file.File
 import task.CI_CHECK_TASK
 import task.CreateVersionCodeFileTask
 import task.GetGitCommitNumberTask
 import task.MINIROGUE_TASK_GROUP
 import versions.JAVA_VERSION
+import java.io.File
 import java.io.IOException
 
 private const val MIN_SDK = 24
