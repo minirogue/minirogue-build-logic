@@ -1,0 +1,70 @@
+package io.github.minirogue.plugin
+
+import org.gradle.api.Plugin
+import org.gradle.api.Project
+import org.gradle.api.tasks.testing.Test
+import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.withType
+import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+
+public class SelfPlugin : Plugin<Project> {
+    override fun apply(target: Project) {
+        with(target) {
+            with(pluginManager) {
+                apply("org.gradle.kotlin.kotlin-dsl")
+                apply("org.gradle.maven-publish")
+            }
+
+            group = "io.github.minirogue"
+            version = providers.gradleProperty("minirogue.version").get()
+
+            extensions.configure<KotlinJvmProjectExtension> {
+                explicitApiWarning()
+                compilerOptions {
+                    freeCompilerArgs.add("-Xcontext-parameters")
+                }
+            }
+
+            val scriptsDirectory = objects.directoryProperty().apply {
+                set(rootProject.layout.projectDirectory.dir("scripts"))
+            }
+            applyUniversalConfigurations(
+                UniversalConfiguration(
+                    false,
+                    AddScriptsTaskConfiguration(scriptsDirectory),
+                ),
+            )
+            configureJvm()
+
+
+            tasks.named { it == CI_CHECK_TASK }.configureEach {
+                dependsOn("test")
+                dependsOn("build")
+                dependsOn("publishToMavenLocal")
+            }
+            tasks.withType<Test> { useJUnitPlatform() }
+
+            extensions.create(
+                "minirogue",
+                ConventionExtension::class.java,
+                target,
+            )
+
+        }
+    }
+}
+
+public open class ConventionExtension(private val project: Project) {
+    public fun registerPlugin(pluginName: String, pluginIdEnding: String, implementationClass: String): Unit =
+        with(project) {
+            extensions.configure<GradlePluginDevelopmentExtension> {
+                plugins {
+                    register(pluginName) {
+                        id = "$group.plugins.$pluginIdEnding"
+                        this.implementationClass = implementationClass
+                    }
+                }
+            }
+        }
+}
