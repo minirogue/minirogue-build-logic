@@ -3,6 +3,8 @@ package io.github.minirogue.plugin
 import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.withType
@@ -18,7 +20,18 @@ public class SelfPlugin : Plugin<Project> {
             }
 
             group = "io.github.minirogue"
-            version = providers.gradleProperty("minirogue.version")
+            val versionSuffix = if (gradle.startParameter.taskNames.any {it.contains("mavenLocal",ignoreCase = true)}) "-local" else ""
+            version = providers.gradleProperty("minirogue.version").get() + versionSuffix
+            val pathComponents = path.split(Project.PATH_SEPARATOR).filter {it.isNotBlank()}
+            if (pathComponents.firstOrNull() == "library") {
+                extensions.configure<PublishingExtension> {
+                    publications{
+                        withType<MavenPublication>().configureEach {
+                            artifactId = pathComponents.takeLast(2).joinToString("-")
+                        }
+                    }
+                }
+            }
 
             extensions.create(
                 "minirogue",
