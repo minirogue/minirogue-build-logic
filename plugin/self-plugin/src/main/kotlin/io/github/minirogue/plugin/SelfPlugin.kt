@@ -1,6 +1,5 @@
 package io.github.minirogue.plugin
 
-import configuration.configureJvm
 import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.Plugin
 import org.gradle.api.Project

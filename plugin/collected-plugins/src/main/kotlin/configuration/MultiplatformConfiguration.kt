@@ -1,5 +1,6 @@
 package configuration
 
+import io.github.minirogue.plugin.configureJvm
 import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension

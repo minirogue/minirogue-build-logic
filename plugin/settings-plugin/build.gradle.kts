@@ -2,18 +2,15 @@ plugins {
     alias(libs.plugins.minirogue.build.logic)
 }
 
+minirogue {
+    registerPlugin("settings", "settings", "io.github.minirogue.plugin.SettingsConventionPlugin")
+}
+
+group = "io.github.minirogue"
+version = providers.gradleProperty("minirogue.version").get()
+
 
 dependencies {
     implementation(libs.develocity.gradlePlugin)
     implementation(libs.foojayResolver.gradlePlugin)
-}
-
-// TODO add configuration to SelfPlugin for registering plugins
-gradlePlugin {
-    plugins {
-        register("settings") {
-            id = "io.github.minirogue.plugins.settings"
-            implementationClass = "io.github.minirogue.plugin.SettingsConventionPlugin"
-        }
-    }
 }

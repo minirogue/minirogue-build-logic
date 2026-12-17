@@ -1,9 +1,24 @@
 plugins {
     alias(libs.plugins.minirogue.build.logic)
 }
+minirogue {
+    registerPlugin("multiplatformLibrary", "multiplatform.library", "plugin.KotlinMultiplatformLibraryConventionPlugin")
+    registerPlugin("testApp", "test.app", "plugin.TestAppPlugin")
+    registerPlugin("androidApp", "android.app", "plugin.AndroidAppConventionPlugin")
+    registerPlugin("jvmApp", "jvm.app", "plugin.JvmAppConventionPlugin")
+}
+
+group = "io.github.minirogue"
+version = providers.gradleProperty("minirogue.version").get()
+kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xcontext-parameters")
+    }
+}
+
 
 dependencies {
-       implementation(libs.android.gradlePlugin)
+    implementation(libs.android.gradlePlugin)
     implementation(libs.compose.compilerGradlePlugin)
     implementation(libs.compose.gradlePlugin)
     implementation(libs.compose.hotReloadGradlePlugin)
@@ -14,10 +29,10 @@ dependencies {
     implementation(libs.metro.gradlePlugin)
     implementation(libs.room.gradlePlugin)
     implementation(libs.serialization.gradlePlugin)
-    implementation(projects.library.common.api)
-    implementation(projects.library.detekt.impl)
-    implementation(projects.library.jvm.impl)
-    implementation(projects.library.universalConfig.impl)
+    implementation(projects.library.common.commonApi)
+    implementation(projects.library.detekt.detektImpl)
+    implementation(projects.library.jvm.jvmImpl)
+    implementation(projects.library.universalConfig.universalConfigImpl)
 
     compileOnly(libs.serialization.core)
     compileOnly(libs.compose.material3)
@@ -30,25 +45,4 @@ dependencies {
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-}
-
-gradlePlugin {
-    plugins {
-        register("multiplatformLibrary") {
-            id = "io.github.minirogue.plugins.multiplatform.library"
-            implementationClass = "plugin.KotlinMultiplatformLibraryConventionPlugin"
-        }
-        register("testApp") {
-            id = "io.github.minirogue.plugins.test.app"
-            implementationClass = "plugin.TestAppPlugin"
-        }
-        register("androidApp") {
-            id = "io.github.minirogue.plugins.android.app"
-            implementationClass = "plugin.AndroidAppConventionPlugin"
-        }
-        register("jvmApp") {
-            id = "io.github.minirogue.plugins.jvm.app"
-            implementationClass = "plugin.JvmAppConventionPlugin"
-        }
-    }
 }

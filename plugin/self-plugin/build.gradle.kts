@@ -1,24 +1,18 @@
 plugins {
-        alias(libs.plugins.minirogue.build.logic)
-    alias(libs.plugins.gradle.publish)
+    alias(libs.plugins.minirogue.build.logic)
 }
 
+group = "io.github.minirogue"
+version = providers.gradleProperty("minirogue.version").get()
+
+
 minirogue {
-//    registerPlugin("selfPlugin","self","io.github.minirogue.plugin.SelfPlugin")
+    registerPlugin("selfPlugin", "self", "io.github.minirogue.plugin.SelfPlugin")
 }
 
 dependencies {
     implementation(libs.kotlin.gradlePlugin)
-    implementation(projects.library.universalConfig.impl)
-    implementation(projects.library.common.api)
-    implementation(projects.library.jvm.impl)
-}
-
-gradlePlugin {
-    plugins {
-        register("selfPlugin") {
-            id = "io.github.minirogue.plugins.self"
-            implementationClass = "io.github.minirogue.plugin.SelfPlugin"
-        }
-    }
+    implementation(projects.library.universalConfig.universalConfigImpl)
+    implementation(projects.library.common.commonApi)
+    implementation(projects.library.jvm.jvmImpl)
 }
