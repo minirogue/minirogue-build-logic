@@ -58,8 +58,9 @@ internal open class GradleCheckerTask : DefaultTask() {
                 throw TaskExecutionException(
                     this,
                     AssertionError(
-                        "All build.gradle lines must start with whitespace or one of $acceptableRoots\n" +
-                            "\"$root\" does not fit this paradigm",
+                        """All build.gradle lines must start with whitespace or one of $acceptableRoots
+                            "$root" does not fit this paradigm
+                        """.trimIndent(),
                     ),
                 )
             }

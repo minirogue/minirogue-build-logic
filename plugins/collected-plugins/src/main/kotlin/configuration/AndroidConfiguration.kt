@@ -12,6 +12,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import task.CI_CHECK_TASK
 import versions.JAVA_VERSION
+import java.io.File
+import java.io.IOException
 
 private const val MIN_SDK = 24
 private const val COMPILE_SDK = 37

@@ -4,7 +4,7 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.UntrackedTask
-import org.jetbrains.kotlin.konan.file.File
+import java.io.File
 import javax.inject.Inject
 
 @UntrackedTask(because = "rarely run task that doesn't need optimizations")
