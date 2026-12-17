@@ -5,7 +5,7 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.tasks.OutputDirectories
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.UntrackedTask
-import org.jetbrains.kotlin.konan.file.File
+import java.io.File
 import javax.inject.Inject
 
 internal enum class SourceType {
