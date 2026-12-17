@@ -19,3 +19,10 @@ gradlePlugin {
 dependencies {
     implementation(libs.kotlin.gradlePlugin)
 }
+
+tasks.register("ciChecks") {
+    description = "Run all checks for CI"
+    dependsOn("build")
+    dependsOn("detekt")
+    dependsOn("publishToMavenLocal")
+}
