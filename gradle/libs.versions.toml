@@ -15,7 +15,7 @@ room = "2.8.5" # https://developer.android.com/jetpack/androidx/releases/room
 serialization = "1.13.0" # https://github.com/Kotlin/kotlinx.serialization/releases
 truth = "1.4.5"
 gradleKotlinDsl = "6.8.2"
-minirogueBuildLogic = "0.4.2-local"
+minirogueBuildLogic = "0.4.1"
 
 [libraries]
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
