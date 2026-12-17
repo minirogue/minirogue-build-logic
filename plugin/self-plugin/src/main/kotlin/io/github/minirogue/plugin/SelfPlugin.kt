@@ -20,7 +20,8 @@ public class SelfPlugin : Plugin<Project> {
             }
 
             group = "io.github.minirogue"
-            version = providers.gradleProperty("minirogue.version").get()
+            val versionSuffix = if (gradle.startParameter.taskNames.any {it.contains("mavenLocal",ignoreCase = true)}) "-local" else ""
+            version = providers.gradleProperty("minirogue.version").get() + versionSuffix
             val pathComponents = path.split(Project.PATH_SEPARATOR).filter {it.isNotBlank()}
             if (pathComponents.firstOrNull() == "library") {
                 extensions.configure<PublishingExtension> {
