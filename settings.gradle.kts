@@ -1,7 +1,7 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        mavenLocal()
+//        mavenLocal()
         maven { url = uri("https://jitpack.io") }
     }
     resolutionStrategy {
