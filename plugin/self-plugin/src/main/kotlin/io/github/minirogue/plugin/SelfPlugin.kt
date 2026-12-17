@@ -1,5 +1,6 @@
 package io.github.minirogue.plugin
 
+import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.tasks.testing.Test
@@ -17,7 +18,13 @@ public class SelfPlugin : Plugin<Project> {
             }
 
             group = "io.github.minirogue"
-            version = providers.gradleProperty("minirogue.version").get()
+            version = providers.gradleProperty("minirogue.version")
+
+            extensions.create(
+                "minirogue",
+                ConventionExtension::class.java,
+                target,
+            )
 
             extensions.configure<KotlinJvmProjectExtension> {
                 explicitApiWarning()
@@ -27,7 +34,9 @@ public class SelfPlugin : Plugin<Project> {
             }
 
             val scriptsDirectory = objects.directoryProperty().apply {
-                set(rootProject.layout.projectDirectory.dir("scripts"))
+                set(
+                    rootProject.layout.projectDirectory.dir("scripts"),
+                )
             }
             applyUniversalConfigurations(
                 UniversalConfiguration(
@@ -35,22 +44,14 @@ public class SelfPlugin : Plugin<Project> {
                     AddScriptsTaskConfiguration(scriptsDirectory),
                 ),
             )
-            configureJvm()
-
 
             tasks.named { it == CI_CHECK_TASK }.configureEach {
                 dependsOn("test")
                 dependsOn("build")
                 dependsOn("publishToMavenLocal")
             }
+            configureJvm()
             tasks.withType<Test> { useJUnitPlatform() }
-
-            extensions.create(
-                "minirogue",
-                ConventionExtension::class.java,
-                target,
-            )
-
         }
     }
 }

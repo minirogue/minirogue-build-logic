@@ -1,3 +1,19 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+//        mavenLocal()
+        maven { url = uri("https://jitpack.io") }
+    }
+    resolutionStrategy {
+        eachPlugin {
+            val requestedId = requested.id.id
+            if (requestedId.startsWith("io.github.minirogue.")) {
+                useModule("com.github.minirogue.minirogue-build-logic:$requestedId.gradle.plugin:${requested.version}")
+            }
+        }
+    }
+}
+
 dependencyResolutionManagement {
     repositories {
         google()
@@ -8,20 +24,17 @@ dependencyResolutionManagement {
 
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-    id("com.gradle.develocity") version "4.6.1"
+    id("io.github.minirogue.plugins.settings") version "0.4.1"
 }
 
-develocity {
-    buildScan {
-        termsOfUseUrl.set("https://gradle.com/help/legal-terms-of-use")
-        termsOfUseAgree.set("yes")
-        publishing.onlyIf { true }
-    }
-}
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 rootProject.name = "minirogue-build-logic"
 
+include(":library:common:common-api")
+include(":library:detekt:detekt-impl")
+include(":library:jvm:jvm-impl")
+include(":library:universal-config:universal-config-impl")
+include(":plugin:collected-plugins")
 include(":plugin:self-plugin")
-include(":plugins:collected-plugins")
-include(":plugins:settings-plugin")
+include(":plugin:settings-plugin")

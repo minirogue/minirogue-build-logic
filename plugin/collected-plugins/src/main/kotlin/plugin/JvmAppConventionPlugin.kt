@@ -1,0 +1,60 @@
+package plugin
+
+import configuration.configureCompose
+import configuration.configureJvmApp
+import configuration.configureMetro
+import configuration.configureSerialization
+import io.github.minirogue.plugin.AddScriptsTaskConfiguration
+import io.github.minirogue.plugin.UniversalConfiguration
+import io.github.minirogue.plugin.applyUniversalConfigurations
+import io.github.minirogue.plugin.configureJvm
+import io.github.plugin.task.CI_CHECK_TASK
+import org.gradle.api.Plugin
+import org.gradle.api.Project
+import org.gradle.api.file.DirectoryProperty
+
+public class JvmAppConventionPlugin : Plugin<Project> {
+    override fun apply(target: Project) {
+        with(target) {
+            with(pluginManager) {
+                apply("org.jetbrains.kotlin.jvm")
+            }
+
+            val jvmAppExtension = extensions.create(
+                "minirogue",
+                MinirogueJvmAppExtension::class.java,
+                target,
+            )
+
+            applyUniversalConfigurations(jvmAppExtension.universalConfiguration)
+            configureJvm()
+            tasks.named(CI_CHECK_TASK) {
+                dependsOn("assemble")
+                dependsOn("test")
+            }
+        }
+    }
+}
+
+public open class MinirogueJvmAppExtension(private val project: Project) {
+    // TODO replace with by-task DSL
+    public val scriptsDirectory: DirectoryProperty = project.objects.directoryProperty()
+
+    internal val universalConfiguration = UniversalConfiguration(
+        useGradleCheckerTask = false,
+        addScriptsTaskConfiguration = AddScriptsTaskConfiguration(
+            scriptsDirectory,
+        ),
+    )
+
+    public fun composeApp(mainClass: String, useHotReload: Boolean = false): Unit = project.configureCompose(
+        desktopMainClass = mainClass,
+        useHotReload = useHotReload,
+    )
+
+    public fun jvmApp(mainClass: String): Unit = project.configureJvmApp(
+        mainClass,
+    )
+    public fun serialization(): Unit = project.configureSerialization()
+    public fun metro(): Unit = project.configureMetro()
+}
