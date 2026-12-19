@@ -34,6 +34,7 @@ rootProject.name = "minirogue-build-logic"
 include(":library:common:common-api")
 include(":library:detekt:detekt-impl")
 include(":library:jvm:jvm-impl")
+include(":library:metro:metro-impl")
 include(":library:universal-config:universal-config-impl")
 include(":plugin:collected-plugins")
 include(":plugin:self-plugin")

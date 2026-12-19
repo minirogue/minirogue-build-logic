@@ -1,5 +1,7 @@
 package io.github.minirogue.plugin
 
+import io.github.minirogue.plugin.metro.MetroConfigurable
+import io.github.minirogue.plugin.metro.MetroConfiguration
 import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -69,7 +71,7 @@ public class SelfPlugin : Plugin<Project> {
     }
 }
 
-public open class ConventionExtension(private val project: Project) {
+public open class ConventionExtension(private val project: Project): MetroConfigurable by MetroConfiguration(project) {
     public fun registerPlugin(pluginName: String, pluginIdEnding: String, implementationClass: String): Unit =
         with(project) {
             extensions.configure<GradlePluginDevelopmentExtension> {

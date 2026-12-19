@@ -4,13 +4,14 @@ import configuration.configureCompose
 import configuration.configureKotlinMultiplatformAndroid
 import configuration.configureKotlinMultiplatformIOS
 import configuration.configureKotlinMultiplatformJvm
-import configuration.configureMetro
 import configuration.configureRoomMultiplatform
 import configuration.configureSerialization
 import configuration.configureTest
 import io.github.minirogue.plugin.AddScriptsTaskConfiguration
 import io.github.minirogue.plugin.UniversalConfiguration
 import io.github.minirogue.plugin.applyUniversalConfigurations
+import io.github.minirogue.plugin.metro.MetroConfigurable
+import io.github.minirogue.plugin.metro.MetroConfiguration
 import org.gradle.api.Action
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -37,7 +38,9 @@ public class KotlinMultiplatformLibraryConventionPlugin : Plugin<Project> {
     }
 }
 
-public open class MinirogueMultiplatformLibraryExtension(private val project: Project) {
+public open class MinirogueMultiplatformLibraryExtension(
+    private val project: Project
+) : MetroConfigurable by MetroConfiguration(project){
     // TODO replace with by-task DSL
     public val scriptsDirectory: DirectoryProperty = project.objects.directoryProperty()
 
@@ -56,7 +59,6 @@ public open class MinirogueMultiplatformLibraryExtension(private val project: Pr
     }
 
     public fun kotlinCompose(): Unit = project.configureCompose()
-    public fun metro(): Unit = project.configureMetro()
     public fun room(): Unit = project.configureRoomMultiplatform()
     public fun serialization(): Unit = project.configureSerialization()
 }
