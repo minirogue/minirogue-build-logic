@@ -11,7 +11,7 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 
 @CacheableTask
-internal class GenerateVersionConstantsTask : DefaultTask() {
+internal abstract class GenerateVersionConstantsTask : DefaultTask() {
    @OutputDirectory
     val generatedVersionSourceDir: DirectoryProperty = project.objects.directoryProperty().apply {
        set(project.layout.buildDirectory.dir("generated/source/versions"))
