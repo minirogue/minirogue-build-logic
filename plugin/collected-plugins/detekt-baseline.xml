@@ -3,11 +3,12 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>LongMethod:createModule.main.kts:fun createModules</ID>
-    <ID>PackageName:createModule.main.kts:package scripts.`create-module`</ID>
-    <ID>PackageName:internal-template.gradle.kts:package scripts.`create-module`</ID>
-    <ID>PackageName:public-template.gradle.kts:package scripts.`create-module`</ID>
+    <ID>PackageName:createModule.main.kts:scripts</ID>
+    <ID>PackageName:internal-template.gradle.kts:scripts</ID>
+    <ID>PackageName:public-template.gradle.kts:scripts</ID>
     <ID>PackageNaming:createModule.main.kts:package scripts.`create-module`</ID>
     <ID>PackageNaming:internal-template.gradle.kts:package scripts.`create-module`</ID>
     <ID>PackageNaming:public-template.gradle.kts:package scripts.`create-module`</ID>
+    <ID>StringShouldBeRawString:createModule.main.kts:"Please input just \"f\" or \"l\""</ID>
   </CurrentIssues>
 </SmellBaseline>
