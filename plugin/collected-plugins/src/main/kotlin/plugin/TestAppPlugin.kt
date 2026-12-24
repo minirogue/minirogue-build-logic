@@ -41,9 +41,8 @@ public class TestAppPlugin : Plugin<Project> {
     }
 }
 
-public open class MinirogueTestAppExtension(
-    private val project: Project
-) : MetroConfigurable by MetroConfiguration(project){
+public open class MinirogueTestAppExtension(private val project: Project,) :
+    MetroConfigurable by MetroConfiguration(project) {
     // TODO replace with by-task DSL
     public val scriptsDirectory: DirectoryProperty = project.objects.directoryProperty()
 

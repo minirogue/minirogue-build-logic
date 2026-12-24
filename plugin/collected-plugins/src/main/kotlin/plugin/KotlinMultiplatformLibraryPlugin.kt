@@ -38,9 +38,8 @@ public class KotlinMultiplatformLibraryConventionPlugin : Plugin<Project> {
     }
 }
 
-public open class MinirogueMultiplatformLibraryExtension(
-    private val project: Project
-) : MetroConfigurable by MetroConfiguration(project){
+public open class MinirogueMultiplatformLibraryExtension(private val project: Project,) :
+    MetroConfigurable by MetroConfiguration(project) {
     // TODO replace with by-task DSL
     public val scriptsDirectory: DirectoryProperty = project.objects.directoryProperty()
 

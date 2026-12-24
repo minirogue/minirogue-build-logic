@@ -37,9 +37,8 @@ public class JvmAppConventionPlugin : Plugin<Project> {
     }
 }
 
-public open class MinirogueJvmAppExtension(
-    private val project: Project
-): MetroConfigurable by MetroConfiguration(project) {
+public open class MinirogueJvmAppExtension(private val project: Project,) :
+    MetroConfigurable by MetroConfiguration(project) {
     // TODO replace with by-task DSL
     public val scriptsDirectory: DirectoryProperty = project.objects.directoryProperty()
 

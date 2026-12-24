@@ -22,14 +22,26 @@ public class SelfPlugin : Plugin<Project> {
             }
 
             group = "io.github.minirogue"
-            val versionSuffix = if (gradle.startParameter.taskNames.any {it.contains("mavenLocal",ignoreCase = true)}) "-local" else ""
+            val versionSuffix = if (gradle.startParameter.taskNames.any {
+                    it.contains(
+                        "mavenLocal",
+                        ignoreCase = true
+                    )
+            }
+            ) {
+                        "-local"
+                    } else {
+                        ""
+                    }
             version = providers.gradleProperty("minirogue.version").get() + versionSuffix
-            val pathComponents = path.split(Project.PATH_SEPARATOR).filter {it.isNotBlank()}
+            val pathComponents = path.split(Project.PATH_SEPARATOR).filter { it.isNotBlank() }
             if (pathComponents.firstOrNull() == "library") {
                 extensions.configure<PublishingExtension> {
-                    publications{
+                    publications {
                         withType<MavenPublication>().configureEach {
-                            artifactId = pathComponents.takeLast(2).joinToString("-")
+                            artifactId = pathComponents.takeLast(2).joinToString(
+                                "-"
+                            )
                         }
                     }
                 }
@@ -71,7 +83,10 @@ public class SelfPlugin : Plugin<Project> {
     }
 }
 
-public open class ConventionExtension(private val project: Project): MetroConfigurable by MetroConfiguration(project) {
+public open class ConventionExtension(private val project: Project) :
+    MetroConfigurable by MetroConfiguration(
+        project
+    ) {
     public fun registerPlugin(pluginName: String, pluginIdEnding: String, implementationClass: String): Unit =
         with(project) {
             extensions.configure<GradlePluginDevelopmentExtension> {

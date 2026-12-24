@@ -31,9 +31,8 @@ public class AndroidAppConventionPlugin : Plugin<Project> {
     }
 }
 
-public open class MinirogueAndroidAppExtension(
-    private val project: Project,
-) : MetroConfigurable by MetroConfiguration(project) {
+public open class MinirogueAndroidAppExtension(private val project: Project,) :
+    MetroConfigurable by MetroConfiguration(project) {
     // TODO replace with by-task DSL
     public val scriptsDirectory: DirectoryProperty = project.objects.directoryProperty()
 
