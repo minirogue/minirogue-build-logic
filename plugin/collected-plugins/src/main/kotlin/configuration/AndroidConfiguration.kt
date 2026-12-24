@@ -57,7 +57,10 @@ internal fun Project.configureAndroidApp() {
             }
             minSdk = MIN_SDK
             targetSdk = TARGET_SDK
-            versionCode = findProperty("minirogue.build.number") as Int? ?: 1
+            versionCode = (findProperty("minirogue.build.number") as String?)?.toIntOrNull() ?: 1
+            if (versionCode == 1) {
+                logger.lifecycle("w: minirogue.build.number Gradle Property not found, defaulted versionCode to 1")
+            }
             versionName = getDateAsVersionName()
             namespace = generateProjectNamespace()
             testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
