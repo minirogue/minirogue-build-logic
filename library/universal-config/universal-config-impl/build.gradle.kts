@@ -4,7 +4,7 @@ plugins {
 
 dependencies {
     // TODO fix impl -> impl
-    implementation(libs.kotlin.gradlePlugin)
+    compileOnly(libs.kotlin.gradlePlugin)
     implementation(projects.library.common.commonApi)
     implementation(projects.library.detekt.detektImpl)
 }

@@ -11,7 +11,7 @@ As of version {{ version_name }} the following dependencies and versions are use
 - [Kotlin](https://kotlinlang.org/docs/releases.html#release-details) = 2.5.0
 - [Kotlin Serialization](https://github.com/Kotlin/kotlinx.serialization/releases) = 1.13.0
 - [Kotlin Symbol Processing](https://github.com/google/ksp/releases) = 2.3.15
-- [Metro](https://github.com/ZacSweers/metro/releases) = 1.6.0
+- [Metro](https://github.com/ZacSweers/metro/releases) = 1.6.1
 - [Room](https://developer.android.com/jetpack/androidx/releases/room) = 2.8.5
 
 Minimum supported Gradle version: 9.4.1
