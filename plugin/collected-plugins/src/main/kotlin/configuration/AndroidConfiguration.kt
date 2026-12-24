@@ -14,7 +14,8 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import versions.JAVA_VERSION
 
 private const val MIN_SDK = 24
-private const val COMPILE_SDK = 37
+private const val COMPILE_SDK_MAJOR = 37
+private const val COMPILE_SDK_MINOR = 2
 private const val TARGET_SDK = 37
 
 internal fun Project.configureAndroidMultiplatformLibrary() {
@@ -24,7 +25,11 @@ internal fun Project.configureAndroidMultiplatformLibrary() {
             KotlinMultiplatformAndroidLibraryTarget::class.java,
         ) {
             namespace = generateProjectNamespace()
-            compileSdk = COMPILE_SDK
+            compileSdk {
+                version = release(COMPILE_SDK_MAJOR) {
+                    minorApiLevel = COMPILE_SDK_MINOR
+                }
+            }
             minSdk = MIN_SDK
 
             androidResources { enable = true }
@@ -45,7 +50,11 @@ internal fun Project.configureAndroidMultiplatformLibrary() {
 internal fun Project.configureAndroidApp() {
     extensions.configure(ApplicationExtension::class.java) {
         defaultConfig {
-            compileSdk = COMPILE_SDK
+            compileSdk {
+                version = release(COMPILE_SDK_MAJOR) {
+                    minorApiLevel = COMPILE_SDK_MINOR
+                }
+            }
             minSdk = MIN_SDK
             targetSdk = TARGET_SDK
             versionCode = findProperty("minirogue.build.number") as Int? ?: 1
