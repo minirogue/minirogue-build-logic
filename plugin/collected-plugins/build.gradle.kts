@@ -10,6 +10,7 @@ minirogue {
 
 dependencies {
     compileOnly(libs.compose.material3)
+    compileOnly(libs.kotlin.gradlePlugin)
     compileOnly(libs.serialization.core)
 
     implementation(libs.android.gradlePlugin)
@@ -18,15 +19,14 @@ dependencies {
     implementation(libs.compose.hotReloadGradlePlugin)
     implementation(libs.develocity.gradlePlugin)
     implementation(libs.foojayResolver.gradlePlugin)
-    implementation(libs.kotlin.gradlePlugin)
     implementation(libs.ksp.gradlePlugin)
-    implementation(libs.metro.gradlePlugin)
     implementation(libs.room.gradlePlugin)
     implementation(libs.serialization.gradlePlugin)
     implementation(projects.library.common.commonApi)
     implementation(projects.library.detekt.detektImpl)
     implementation(projects.library.jvm.jvmImpl)
     implementation(projects.library.universalConfig.universalConfigImpl)
+    implementation(projects.library.metro.metroImpl)
 
     testImplementation("org.jetbrains.kotlin:kotlin-test")
     testImplementation("org.junit.jupiter:junit-jupiter")
