@@ -1,5 +1,6 @@
 package io.github.minirogue.plugin
 
+import io.github.minirogue.plugin.task.GenerateVersionConstantsTask
 import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -7,9 +8,12 @@ import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.withType
 import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.kotlinExtension
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 public class SelfPlugin : Plugin<Project> {
     override fun apply(target: Project) {
@@ -20,18 +24,29 @@ public class SelfPlugin : Plugin<Project> {
             }
 
             group = "io.github.minirogue"
-            val versionSuffix = if (gradle.startParameter.taskNames.any {it.contains("mavenLocal",ignoreCase = true)}) "-local" else ""
+            val versionSuffix = if (gradle.startParameter.taskNames.any {
+                    it.contains(
+                        "mavenLocal",
+                        ignoreCase = true
+                    )
+                }) "-local" else ""
             version = providers.gradleProperty("minirogue.version").get() + versionSuffix
-            val pathComponents = path.split(Project.PATH_SEPARATOR).filter {it.isNotBlank()}
+            val pathComponents = path.split(Project.PATH_SEPARATOR).filter { it.isNotBlank() }
             if (pathComponents.firstOrNull() == "library") {
                 extensions.configure<PublishingExtension> {
-                    publications{
+                    publications {
                         withType<MavenPublication>().configureEach {
                             artifactId = pathComponents.takeLast(2).joinToString("-")
                         }
                     }
                 }
             }
+
+            val versionSourcetask = tasks.register<GenerateVersionConstantsTask>("generatePluginVersionSource")
+            kotlinExtension.sourceSets.named { it == "main" }.configureEach {
+                generatedKotlin.srcDir(versionSourcetask.map { it.generatedVersionSourceDir })
+            }
+            tasks.withType<KotlinCompile>().configureEach { dependsOn("generatePluginVersionSource") }
 
             extensions.create(
                 "minirogue",
