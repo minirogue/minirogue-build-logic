@@ -1,8 +1,8 @@
 package io.github.minirogue.plugin
 
-import io.github.minirogue.plugin.task.GenerateVersionConstantsTask
 import io.github.minirogue.plugin.metro.MetroConfigurable
 import io.github.minirogue.plugin.metro.MetroConfiguration
+import io.github.minirogue.plugin.task.GenerateVersionConstantsTask
 import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -26,36 +26,21 @@ public class SelfPlugin : Plugin<Project> {
             }
 
             group = "io.github.minirogue"
-            val versionSuffix = if (gradle.startParameter.taskNames.any {
-                    it.contains(
-                        "mavenLocal",
-                        ignoreCase = true
-                    )
-            }
-            ) {
-                        "-local"
-                    } else {
-                        ""
-                    }
-            version = providers.gradleProperty("minirogue.version").get() + versionSuffix
+            setVersion()
+            addVersionSource()
+
             val pathComponents = path.split(Project.PATH_SEPARATOR).filter { it.isNotBlank() }
             if (pathComponents.firstOrNull() == "library") {
                 extensions.configure<PublishingExtension> {
                     publications {
                         withType<MavenPublication>().configureEach {
                             artifactId = pathComponents.takeLast(2).joinToString(
-                                "-"
+                                "-",
                             )
                         }
                     }
                 }
             }
-
-            val versionSourcetask = tasks.register<GenerateVersionConstantsTask>("generatePluginVersionSource")
-            kotlinExtension.sourceSets.named { it == "main" }.configureEach {
-                generatedKotlin.srcDir(versionSourcetask.map { it.generatedVersionSourceDir })
-            }
-            tasks.withType<KotlinCompile>().configureEach { dependsOn("generatePluginVersionSource") }
 
             extensions.create(
                 "minirogue",
@@ -91,11 +76,42 @@ public class SelfPlugin : Plugin<Project> {
             tasks.withType<Test> { useJUnitPlatform() }
         }
     }
+
+    private fun Project.addVersionSource() {
+        val versionSourcetask = tasks.register<GenerateVersionConstantsTask>(
+            "generatePluginVersionSource",
+        )
+        kotlinExtension.sourceSets.named { it == "main" }.configureEach {
+            generatedKotlin.srcDir(
+                versionSourcetask.map { it.generatedVersionSourceDir },
+            )
+        }
+        tasks.withType<KotlinCompile>().configureEach {
+            dependsOn(
+                "generatePluginVersionSource",
+            )
+        }
+    }
+
+    private fun Project.setVersion() {
+        val versionSuffix = if (gradle.startParameter.taskNames.any {
+                it.contains(
+                    "mavenLocal",
+                    ignoreCase = true,
+                )
+            }
+        ) {
+            "-local"
+        } else {
+            ""
+        }
+        version = providers.gradleProperty("minirogue.version").get() + versionSuffix
+    }
 }
 
 public open class ConventionExtension(private val project: Project) :
     MetroConfigurable by MetroConfiguration(
-        project
+        project,
     ) {
     public fun registerPlugin(pluginName: String, pluginIdEnding: String, implementationClass: String): Unit =
         with(project) {
