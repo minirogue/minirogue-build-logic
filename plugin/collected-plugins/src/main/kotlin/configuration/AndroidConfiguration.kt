@@ -60,7 +60,7 @@ internal fun Project.configureAndroidApp() {
             versionCode = (findProperty("minirogue.build.number") as String?)?.toIntOrNull() ?: 1
             if (versionCode == 1) {
                 logger.lifecycle(
-                    "w: minirogue.build.number Gradle Property not found, defaulted versionCode to 1"
+                    "w: minirogue.build.number Gradle Property not found, defaulted versionCode to 1",
                 )
             }
             versionName = getDateAsVersionName()
