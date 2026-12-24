@@ -1,5 +1,6 @@
 package io.github.minirogue.plugin
 
+import io.github.minirogue.plugin.task.GenerateVersionConstantsTask
 import io.github.minirogue.plugin.metro.MetroConfigurable
 import io.github.minirogue.plugin.metro.MetroConfiguration
 import io.github.plugin.task.CI_CHECK_TASK
@@ -9,9 +10,12 @@ import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.withType
 import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.kotlinExtension
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 public class SelfPlugin : Plugin<Project> {
     override fun apply(target: Project) {
@@ -46,6 +50,12 @@ public class SelfPlugin : Plugin<Project> {
                     }
                 }
             }
+
+            val versionSourcetask = tasks.register<GenerateVersionConstantsTask>("generatePluginVersionSource")
+            kotlinExtension.sourceSets.named { it == "main" }.configureEach {
+                generatedKotlin.srcDir(versionSourcetask.map { it.generatedVersionSourceDir })
+            }
+            tasks.withType<KotlinCompile>().configureEach { dependsOn("generatePluginVersionSource") }
 
             extensions.create(
                 "minirogue",
