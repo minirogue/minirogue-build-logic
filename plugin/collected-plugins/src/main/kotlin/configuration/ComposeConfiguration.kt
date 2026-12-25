@@ -1,6 +1,7 @@
 package configuration
 
 import ext.isMultiplatform
+import io.github.plugin.task.configureNamed
 import org.gradle.api.Project
 import org.jetbrains.compose.ComposeExtension
 import org.jetbrains.compose.ComposePlugin
@@ -17,7 +18,7 @@ internal fun Project.configureCompose(desktopMainClass: String? = null, useHotRe
     if (useHotReload) pluginManager.apply(ComposeHotReloadPlugin::class.java)
 
     if (isMultiplatform()) {
-        kotlinExtension.sourceSets.named { it == "commonMain" }.configureEach {
+        kotlinExtension.sourceSets.configureNamed("commonMain") {
             dependencies {
                 implementation(
                     "org.jetbrains.compose.foundation:foundation:$COMPOSEMULTIPLATFORM_VERSION",

@@ -1,7 +1,6 @@
 package io.github.minirogue.plugin
 
 import io.github.plugin.task.CI_CHECK_TASK
-import io.github.plugin.task.MINIROGUE_CHECK_TASK
 import io.github.plugin.task.MINIROGUE_TASK_GROUP
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.HasConfigurableKotlinCompilerOptions
@@ -29,13 +28,8 @@ public fun Project.applyUniversalConfigurations(universalConfiguration: Universa
 }
 
 private fun Project.createCustomAggregateTasks() {
-    tasks.register(MINIROGUE_CHECK_TASK) {
-        group = MINIROGUE_TASK_GROUP
-        description = "Runs standard non-test checks for this module, e.g. detekt, lint, etc."
-    }
     tasks.register(CI_CHECK_TASK) {
         group = MINIROGUE_TASK_GROUP
         description = "Runs all standard CI checks"
-        dependsOn(MINIROGUE_CHECK_TASK)
     }
 }

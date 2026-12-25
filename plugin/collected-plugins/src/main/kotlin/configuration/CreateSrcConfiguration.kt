@@ -19,7 +19,11 @@ internal fun Project.configureCreateSrc(srcType: SourceType) {
         description = "Recursively clears all empty directories"
         commandLine("find", ".", "-type", "d", "-empty", "-delete")
     }
-    tasks.named { it == "clean" }.configureEach { finalizedBy(clearEmptyDirsTask) }
+    tasks.named { it == "clean" }.configureEach {
+        finalizedBy(
+            clearEmptyDirsTask
+        )
+    }
     val rootTask = tasks.findByName(
         CREATE_SRC_TASK_NAME,
     ) ?: tasks.register(CREATE_SRC_TASK_NAME).get()

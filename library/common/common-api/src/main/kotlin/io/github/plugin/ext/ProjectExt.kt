@@ -1,6 +1,7 @@
 package ext
 
-import io.github.plugin.task.MINIROGUE_CHECK_TASK
+import io.github.plugin.task.CI_CHECK_TASK
+import io.github.plugin.task.configureNamed
 import org.gradle.api.Project
 import org.gradle.api.Task
 import org.gradle.api.tasks.TaskCollection
@@ -29,10 +30,8 @@ public fun Project.isMultiplatform(): Boolean = plugins.hasPlugin(
 )
 
 context(project: Project)
-public fun <T : Task> TaskCollection<T>.addToMinirogueCheck() {
-    project.tasks.named { it == MINIROGUE_CHECK_TASK }.configureEach {
-        dependsOn(
-            elements
-        )
+public fun <T : Task> TaskCollection<T>.addToCIChecks() {
+    project.tasks.configureNamed(CI_CHECK_TASK) {
+        dependsOn(elements)
     }
 }

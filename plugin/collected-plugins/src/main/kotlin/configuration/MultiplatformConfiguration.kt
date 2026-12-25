@@ -1,6 +1,6 @@
 package configuration
 
-import ext.addToMinirogueCheck
+import ext.addToCIChecks
 import io.github.minirogue.plugin.configureJvm
 import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.Project
@@ -13,7 +13,7 @@ internal fun Project.configureKotlinMultiplatformAndroid() {
     configureTest(SourceType.AndroidMultiplatform)
     tasks.named { it == CI_CHECK_TASK }.configureEach {
         dependsOn(
-            "testAndroidHostTest"
+            "testAndroidHostTest",
         )
     }
 }
@@ -39,5 +39,5 @@ internal fun Project.configureKotlinMultiplatformIOS() {
     }
     configureCreateSrc(SourceType.IosMultiplatform)
 //    configureTest(SourceType.IosMultiplatform) TODO
-    tasks.named { it == "iosTest" }.addToMinirogueCheck()
+    tasks.named { it == "iosTest" }.addToCIChecks()
 }
