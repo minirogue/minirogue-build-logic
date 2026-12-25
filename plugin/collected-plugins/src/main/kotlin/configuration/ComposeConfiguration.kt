@@ -17,7 +17,7 @@ internal fun Project.configureCompose(desktopMainClass: String? = null, useHotRe
     if (useHotReload) pluginManager.apply(ComposeHotReloadPlugin::class.java)
 
     if (isMultiplatform()) {
-        kotlinExtension.sourceSets.named("commonMain") {
+        kotlinExtension.sourceSets.named { it == "commonMain" }.configureEach {
             dependencies {
                 implementation(
                     "org.jetbrains.compose.foundation:foundation:$COMPOSEMULTIPLATFORM_VERSION",

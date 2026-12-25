@@ -17,7 +17,7 @@ internal fun Project.configureRoomMultiplatform() {
         schemaDirectory("$projectDir/schemas")
     }
     kspAll("androidx.room:room-compiler:$ROOM_VERSION")
-    kotlinExtension.sourceSets.named("commonMain").configure {
+    kotlinExtension.sourceSets.named { it == "commonMain" }.configureEach {
         this.dependencies {
             implementation(
                 "androidx.room:room-runtime:$ROOM_VERSION",

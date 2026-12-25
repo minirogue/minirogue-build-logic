@@ -3,6 +3,7 @@ package configuration
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import com.android.build.gradle.api.KotlinMultiplatformAndroidPlugin
+import com.gradle.scan.agent.serialization.scan.serializer.kryo.it
 import ext.addToMinirogueCheck
 import ext.generateProjectNamespace
 import ext.getDateAsVersionName
@@ -87,9 +88,9 @@ internal fun Project.configureAndroidApp() {
         lint {
             baseline = file("lint-baseline.xml")
         }
-        tasks.named("lint").addToMinirogueCheck()
+        tasks.named { it == "lint" }.addToMinirogueCheck()
     }
-    tasks.named(CI_CHECK_TASK) {
+    tasks.named { it == CI_CHECK_TASK }.configureEach {
         dependsOn("testDebugUnitTest")
         dependsOn("assembleDebug")
     }

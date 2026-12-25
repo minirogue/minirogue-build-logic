@@ -1,5 +1,6 @@
 package configuration
 
+import ext.addToMinirogueCheck
 import io.github.minirogue.plugin.configureJvm
 import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.Project
@@ -10,7 +11,11 @@ internal fun Project.configureKotlinMultiplatformAndroid() {
     configureAndroidMultiplatformLibrary()
     configureCreateSrc(SourceType.AndroidMultiplatform)
     configureTest(SourceType.AndroidMultiplatform)
-    tasks.named(CI_CHECK_TASK) { dependsOn("testAndroidHostTest") }
+    tasks.named { it == CI_CHECK_TASK }.configureEach {
+        dependsOn(
+            "testAndroidHostTest"
+        )
+    }
 }
 
 internal fun Project.configureKotlinMultiplatformJvm() {
@@ -20,7 +25,7 @@ internal fun Project.configureKotlinMultiplatformJvm() {
     }
     configureCreateSrc(SourceType.JvmMultiplatform)
     configureTest(SourceType.JvmMultiplatform)
-    tasks.named(CI_CHECK_TASK) { dependsOn("jvmTest") }
+    tasks.named { it == CI_CHECK_TASK }.configureEach { dependsOn("jvmTest") }
 }
 
 internal fun Project.configureKotlinMultiplatformIOS() {
@@ -34,5 +39,5 @@ internal fun Project.configureKotlinMultiplatformIOS() {
     }
     configureCreateSrc(SourceType.IosMultiplatform)
 //    configureTest(SourceType.IosMultiplatform) TODO
-//    tasks.named(CI_CHECK_TASK) { dependsOn("iosTest") } // TODO make sure this doesn't break non-mac environments
+    tasks.named { it == "iosTest" }.addToMinirogueCheck()
 }

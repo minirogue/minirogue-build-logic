@@ -14,7 +14,7 @@ internal fun Project.configureTest(sourceType: SourceType) {
         )
 
         SourceType.CommonMultiplatform -> {
-            kotlinExtension.sourceSets.named("commonTest") {
+            kotlinExtension.sourceSets.named { it == "commonTest" }.configureEach {
                 dependencies {
                     implementation("org.jetbrains.kotlin:kotlin-test-common")
                     implementation(
@@ -25,7 +25,7 @@ internal fun Project.configureTest(sourceType: SourceType) {
         }
 
         SourceType.AndroidMultiplatform -> {
-            kotlinExtension.sourceSets.named("androidHostTest") {
+            kotlinExtension.sourceSets.named { it == "androidHostTest" }.configureEach {
                 dependencies {
                     implementation("org.jetbrains.kotlin:kotlin-test-junit")
                 }
@@ -40,7 +40,7 @@ internal fun Project.configureTest(sourceType: SourceType) {
         )
 
         SourceType.JvmMultiplatform -> {
-            kotlinExtension.sourceSets.named("jvmTest") {
+            kotlinExtension.sourceSets.named { it == "jvmTest" }.configureEach {
                 dependencies {
                     implementation("org.jetbrains.kotlin:kotlin-test-junit")
                 }

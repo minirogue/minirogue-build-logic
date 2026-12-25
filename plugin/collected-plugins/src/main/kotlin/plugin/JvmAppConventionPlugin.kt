@@ -29,7 +29,7 @@ public class JvmAppConventionPlugin : Plugin<Project> {
 
             applyUniversalConfigurations(jvmAppExtension.universalConfiguration)
             configureJvm()
-            tasks.named(CI_CHECK_TASK) {
+            tasks.named { it == CI_CHECK_TASK }.configureEach {
                 dependsOn("assemble")
                 dependsOn("test")
             }

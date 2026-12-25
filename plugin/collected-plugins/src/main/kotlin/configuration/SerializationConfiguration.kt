@@ -11,7 +11,7 @@ internal fun Project.configureSerialization() {
         apply(SerializationGradleSubplugin::class.java)
     }
     if (isMultiplatform()) {
-        kotlinExtension.sourceSets.named("commonMain") {
+        kotlinExtension.sourceSets.named { it == "commonMain" }.configureEach {
             dependencies {
                 implementation(
                     "org.jetbrains.kotlinx:kotlinx-serialization-core:$SERIALIZATION_VERSION",
