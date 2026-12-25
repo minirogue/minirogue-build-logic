@@ -1,6 +1,7 @@
 package io.github.minirogue.plugin
 
 import io.github.plugin.task.CI_CHECK_TASK
+import io.github.plugin.task.MINIROGUE_CHECK_TASK
 import io.github.plugin.task.MINIROGUE_TASK_GROUP
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.HasConfigurableKotlinCompilerOptions
@@ -31,5 +32,10 @@ private fun Project.createCustomAggregateTasks() {
     tasks.register(CI_CHECK_TASK) {
         group = MINIROGUE_TASK_GROUP
         description = "Runs all standard CI checks"
+    }
+    tasks.register(MINIROGUE_CHECK_TASK) {
+        group = MINIROGUE_TASK_GROUP
+        description = "(deprecated) runs $CI_CHECK_TASK"
+        dependsOn(CI_CHECK_TASK)
     }
 }
