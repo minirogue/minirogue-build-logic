@@ -10,8 +10,7 @@ minirogue {
 }
 
 dependencies {
-    // TODO make compile-only
-    implementation(libs.android.gradlePlugin)
+    compileOnly(libs.android.gradlePlugin)
 
     implementation(projects.library.metro.metroImpl)
     implementation(projects.library.universalConfig.universalConfigImpl)

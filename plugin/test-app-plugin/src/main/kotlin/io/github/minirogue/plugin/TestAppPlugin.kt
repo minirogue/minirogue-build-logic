@@ -47,7 +47,6 @@ public open class MinirogueTestAppExtension(private val project: Project) :
     public val scriptsDirectory: DirectoryProperty = project.objects.directoryProperty()
 
     internal val universalConfiguration = UniversalConfiguration(
-        useGradleCheckerTask = false,
         addScriptsTaskConfiguration = AddScriptsTaskConfiguration(
             scriptsDirectory,
         ),

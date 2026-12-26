@@ -6,16 +6,11 @@ import io.github.minirogue.plugin.configureDetekt
 import io.github.minirogue.plugin.task.SourceType
 import io.github.plugin.task.CI_CHECK_DESCRIPTION
 import io.github.plugin.task.CI_CHECK_TASK
-import io.github.plugin.task.MINIROGUE_CHECK_TASK
 import io.github.plugin.task.MINIROGUE_TASK_GROUP
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.HasConfigurableKotlinCompilerOptions
 
-public data class UniversalConfiguration(
-    @Deprecated("I wasn't really using this")
-    val useGradleCheckerTask: Boolean = true,
-    val addScriptsTaskConfiguration: AddScriptsTaskConfiguration,
-)
+public data class UniversalConfiguration(val addScriptsTaskConfiguration: AddScriptsTaskConfiguration)
 
 public fun Project.applyUniversalConfigurations(universalConfiguration: UniversalConfiguration) {
     createCustomAggregateTasks()
@@ -35,10 +30,5 @@ private fun Project.createCustomAggregateTasks() {
     tasks.register(CI_CHECK_TASK) {
         group = MINIROGUE_TASK_GROUP
         description = CI_CHECK_DESCRIPTION
-    }
-    tasks.register(MINIROGUE_CHECK_TASK) {
-        group = MINIROGUE_TASK_GROUP
-        description = "(deprecated) runs $CI_CHECK_TASK"
-        dependsOn(CI_CHECK_TASK)
     }
 }

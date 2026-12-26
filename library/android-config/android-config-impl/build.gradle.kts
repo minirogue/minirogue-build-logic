@@ -3,9 +3,7 @@ plugins {
 }
 
 dependencies {
-
-    // TODO compileOnly
-    implementation(libs.android.gradlePlugin)
+    compileOnly(libs.android.gradlePlugin)
     compileOnly(libs.kotlin.gradlePlugin)
 
     implementation(projects.library.common.commonApi)

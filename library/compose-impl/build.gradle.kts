@@ -3,10 +3,9 @@ plugins {
 }
 
 dependencies {
-    // TODO compileOnly
-    implementation(libs.compose.compilerGradlePlugin)
-    implementation(libs.compose.gradlePlugin)
-    implementation(libs.compose.hotReloadGradlePlugin)
+    compileOnly(libs.compose.compilerGradlePlugin)
+    compileOnly(libs.compose.gradlePlugin)
+    compileOnly(libs.compose.hotReloadGradlePlugin)
 
     implementation(projects.library.common.commonApi)
 }

@@ -44,7 +44,6 @@ public open class MinirogueMultiplatformLibraryExtension(private val project: Pr
     public val scriptsDirectory: DirectoryProperty = project.objects.directoryProperty()
 
     internal val universalConfiguration = UniversalConfiguration(
-        useGradleCheckerTask = false,
         addScriptsTaskConfiguration = AddScriptsTaskConfiguration(
             scriptsDirectory,
         ),
