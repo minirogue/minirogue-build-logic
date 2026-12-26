@@ -7,7 +7,6 @@ import io.github.minirogue.plugin.ext.kspAll
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.kotlinExtension
 import versions.ROOM_VERSION
-import kotlin.jvm.java
 
 internal fun Project.configureRoomMultiplatform() {
     with(pluginManager) {

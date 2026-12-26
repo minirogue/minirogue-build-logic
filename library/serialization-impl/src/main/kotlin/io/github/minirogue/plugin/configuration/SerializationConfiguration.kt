@@ -11,6 +11,7 @@ public fun Project.configureSerialization() {
         apply(SerializationGradleSubplugin::class.java)
     }
     if (isMultiplatform()) {
+        // TODO there should be a better way to handle setting up default dependencies with a configurable version
         kotlinExtension.sourceSets.named { it == "commonMain" }.configureEach {
             dependencies {
                 implementation(

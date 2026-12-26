@@ -12,6 +12,7 @@ import org.jetbrains.kotlin.gradle.dsl.kotlinExtension
 import versions.COMPOSEMATERIAL3_VERSION
 import versions.COMPOSEMULTIPLATFORM_VERSION
 
+// TODO need to figure out best way to handle default compose dependencies and versioning
 public fun Project.configureCompose(desktopMainClass: String? = null, useHotReload: Boolean = false) {
     pluginManager.apply(ComposeCompilerGradleSubplugin::class.java)
     pluginManager.apply(ComposePlugin::class.java)

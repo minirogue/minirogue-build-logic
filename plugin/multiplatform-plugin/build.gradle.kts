@@ -12,7 +12,7 @@ minirogue {
 dependencies {
     compileOnly(libs.kotlin.gradlePlugin)
     compileOnly(libs.android.gradlePlugin)
-    compileOnly(libs.room.gradlePlugin)
+    implementation(libs.room.gradlePlugin)
     compileOnly(libs.ksp.gradlePlugin)
 
     implementation(projects.library.common.commonApi)
