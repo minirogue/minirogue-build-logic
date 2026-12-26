@@ -3,7 +3,7 @@ package io.github.minirogue.plugin
 import dev.detekt.gradle.Detekt
 import dev.detekt.gradle.extensions.DetektExtension
 import dev.detekt.gradle.plugin.DetektPlugin
-import ext.addToMinirogueCheck
+import ext.addToCIChecks
 import io.github.plugin.task.MINIROGUE_TASK_GROUP
 import org.gradle.api.Project
 import task.CreateDetektConfigTask
@@ -33,7 +33,7 @@ public fun Project.configureDetekt() {
     tasks.withType(Detekt::class.java) {
         dependsOn(rootProject.tasks.getByName(CREATE_DETEKT_CONFIG_TASK))
     }
-    tasks.named("detekt").addToMinirogueCheck()
+    tasks.named { it == "detekt" }.addToCIChecks()
 
     extensions.configure(DetektExtension::class.java) {
         source.setFrom(

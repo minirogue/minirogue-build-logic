@@ -1,9 +1,10 @@
 package ext
 
-import io.github.plugin.task.MINIROGUE_CHECK_TASK
+import io.github.plugin.task.CI_CHECK_TASK
+import io.github.plugin.task.configureNamed
 import org.gradle.api.Project
 import org.gradle.api.Task
-import org.gradle.api.tasks.TaskProvider
+import org.gradle.api.tasks.TaskCollection
 import java.time.Instant
 import java.time.ZoneOffset
 
@@ -29,8 +30,8 @@ public fun Project.isMultiplatform(): Boolean = plugins.hasPlugin(
 )
 
 context(project: Project)
-public fun <T : Task> TaskProvider<T>.addToMinirogueCheck() {
-    project.tasks.named(
-        MINIROGUE_CHECK_TASK,
-    ) { dependsOn(this@addToMinirogueCheck) }
+public fun <T : Task> TaskCollection<T>.addToCIChecks() {
+    project.tasks.configureNamed(CI_CHECK_TASK) {
+        dependsOn(elements)
+    }
 }
