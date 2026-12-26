@@ -9,4 +9,5 @@ minirogue {
 dependencies {
     implementation(libs.develocity.gradlePlugin)
     implementation(libs.foojayResolver.gradlePlugin)
+    implementation(projects.library.common.commonApi)
 }
