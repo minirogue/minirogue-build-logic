@@ -1,5 +1,8 @@
 package io.github.minirogue.plugin
 
+import io.github.minirogue.plugin.configuration.AddScriptsTaskConfiguration
+import io.github.minirogue.plugin.configuration.UniversalConfiguration
+import io.github.minirogue.plugin.configuration.applyUniversalConfigurations
 import io.github.minirogue.plugin.metro.MetroConfigurable
 import io.github.minirogue.plugin.metro.MetroConfiguration
 import io.github.minirogue.plugin.task.GenerateVersionConstantsTask
