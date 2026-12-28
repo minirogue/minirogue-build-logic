@@ -19,7 +19,7 @@ dependencies {
     implementation(projects.library.universalConfig.universalConfigImpl)
     implementation(projects.library.jvm.jvmImpl)
     implementation(projects.library.metro.metroImpl)
-    implementation(projects.library.composeImpl)
+    implementation (projects.library.composeImpl)
     implementation(projects.library.serializationImpl)
     implementation(projects.library.androidApi)
 }
