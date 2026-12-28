@@ -17,7 +17,7 @@ internal open class CreateDetektConfigTask : DefaultTask() {
 
     @Input
     val normalizedProjectNamespace: Provider<String> = project.provider { project.generateProjectNamespace() }
-        .map { it.replace(".", "\\.") + "\\." }
+        .map { it.replace(".", "\\.")}
 
     @TaskAction
     fun writeDetektConfig() {
@@ -36,9 +36,10 @@ internal open class CreateDetektConfigTask : DefaultTask() {
                     outWriter.write(
                         line.replace(
                             PACKAGE_NAME_PATTERN_TO_REPLACE,
-                            "'${normalizedProjectNamespace.get()}[a-z]+(\\.[a-z][A-Za-z0-9]*)*'",
+                            "'${normalizedProjectNamespace.get()}(\\.[a-z]+(.[a-z][A-Za-z0-9]*)*)?'",
                         ),
                     )
+                    outWriter.newLine()
                 }
             }
         }
