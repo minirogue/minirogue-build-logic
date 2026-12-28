@@ -16,10 +16,11 @@ public fun getDateAsVersionName(): String {
 private val Project.modulePath
     get() = path.split(":").drop(1).filter { it != "public" }
 
-public fun Project.generateProjectNamespace(): String = "com." + rootProject.name +
-    modulePath.joinToString(separator = ".", prefix = ".")
-        .replace("-", ".")
-        .trimEnd { it == ".".first() }
+public fun Project.generateProjectNamespace(): String = "io.github.minirogue." +
+        rootProject.name.lowercase().replace("-", ".") +
+        modulePath.joinToString(separator = ".", prefix = ".")
+            .replace("-", ".")
+            .trimEnd { it == ".".first() }
 
 public fun Project.generateResourcePrefix(): String = modulePath.first { it != "feature" && it != "library" }
     .replace("-", "_") + "_"
