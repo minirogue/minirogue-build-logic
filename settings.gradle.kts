@@ -24,7 +24,7 @@ dependencyResolutionManagement {
 
 
 plugins {
-    id("io.github.minirogue.plugins.settings") version "0.4.5"
+    id("io.github.minirogue.plugins.settings") version "0.4.6"
 }
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
