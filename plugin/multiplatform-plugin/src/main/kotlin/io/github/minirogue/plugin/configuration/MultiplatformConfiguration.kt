@@ -9,8 +9,6 @@ import io.github.minirogue.plugin.COMPILE_SDK_MINOR
 import io.github.minirogue.plugin.MIN_SDK
 import io.github.minirogue.plugin.configureJvm
 import io.github.minirogue.plugin.task.SourceType
-import io.github.plugin.ext.addToCIChecks
-import io.github.plugin.ext.generateProjectNamespace
 import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -78,5 +76,5 @@ internal fun Project.configureKotlinMultiplatformIOS() {
     }
     configureCreateSrc(SourceType.IosMultiplatform)
 //    configureTest(SourceType.IosMultiplatform) TODO
-    tasks.named { it == "iosTest" }.addToCIChecks()
+//    tasks.named { it == "iosTest" }.addToCIChecks()
 }

@@ -5,13 +5,13 @@ import io.github.minirogue.plugin.COMPILE_SDK_MAJOR
 import io.github.minirogue.plugin.COMPILE_SDK_MINOR
 import io.github.minirogue.plugin.MIN_SDK
 import io.github.minirogue.plugin.TARGET_SDK
-import io.github.plugin.ext.addToCIChecks
 import io.github.plugin.ext.generateProjectNamespace
 import io.github.plugin.ext.getDateAsVersionName
 import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.JavaVersion
 import org.gradle.api.Project
 import versions.JAVA_VERSION
+
 public fun Project.configureAndroidApp() {
     extensions.configure(ApplicationExtension::class.java) {
         defaultConfig {
@@ -52,10 +52,10 @@ public fun Project.configureAndroidApp() {
         lint {
             baseline = file("lint-baseline.xml")
         }
-        tasks.named { it == "lint" }.addToCIChecks()
     }
     tasks.named { it == CI_CHECK_TASK }.configureEach {
         dependsOn("testDebugUnitTest")
         dependsOn("assembleDebug")
+        dependsOn("lint")
     }
 }

@@ -3,6 +3,7 @@ package io.github.minirogue.plugin
 import dev.detekt.gradle.Detekt
 import dev.detekt.gradle.extensions.DetektExtension
 import dev.detekt.gradle.plugin.DetektPlugin
+import io.github.plugin.task.CI_CHECK_TASK
 import io.github.plugin.task.MINIROGUE_TASK_GROUP
 import org.gradle.api.Project
 import task.CreateDetektConfigTask
@@ -26,9 +27,8 @@ public fun Project.configureDetekt() {
         description = "Creates a common detekt configuration file defined by convention plugin"
     }
     tasks.withType(Detekt::class.java).configureEach {
-        dependsOn(tasks.getByName(CREATE_DETEKT_CONFIG_TASK))
+        dependsOn(tasks.named { it == CREATE_DETEKT_CONFIG_TASK })
     }
-//    tasks.named { it == CI_CHECK_TASK }.configureEach { dependsOn("detekt") }
 
     extensions.configure(DetektExtension::class.java) {
         source.setFrom(
@@ -38,12 +38,14 @@ public fun Project.configureDetekt() {
             "src/jvmMain", "src/jvmTest",
             "src/iosMain", "src/iosTest",
         )
-//        config.setFrom(
-//            files(
-//                tasks.withType(CreateDetektConfigTask::class.java).map { it.outputFile },
-//            ),
-//        )
+        config.setFrom(
+            files(tasks.getByName(CREATE_DETEKT_CONFIG_TASK)),
+        )
         buildUponDefaultConfig.set(true)
         autoCorrect.set(true)
+    }
+
+    tasks.named { it == CI_CHECK_TASK }.configureEach {
+        dependsOn("detekt")
     }
 }

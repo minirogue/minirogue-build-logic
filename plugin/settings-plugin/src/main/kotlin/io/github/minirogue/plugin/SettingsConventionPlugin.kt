@@ -2,6 +2,10 @@ package io.github.minirogue.plugin
 
 import com.gradle.develocity.agent.gradle.DevelocityPlugin
 import configuration.configureGitHubConfigTask
+import io.github.minirogue.plugin.configuration.AddScriptsTaskConfiguration
+import io.github.minirogue.plugin.configuration.configureAddScriptsTask
+import io.github.minirogue.plugin.configuration.configureRootClean
+import io.github.plugin.task.CI_CHECK_DESCRIPTION
 import io.github.plugin.task.CI_CHECK_TASK
 import io.github.plugin.task.MINIROGUE_TASK_GROUP
 import org.gradle.api.Plugin
@@ -35,9 +39,19 @@ public class SettingsConventionPlugin : Plugin<Settings> {
         gradle.rootProject {
             tasks.register(CI_CHECK_TASK) {
                 group = MINIROGUE_TASK_GROUP
-                description = CI_CHECK_TASK
+                description = CI_CHECK_DESCRIPTION
             }
+            configureRootClean()
             configureGitHubConfigTask()
+            configureAddScriptsTask(
+                AddScriptsTaskConfiguration(
+                    objects.directoryProperty().apply {
+                        set(
+                            layout.projectDirectory.dir("scripts")
+                        )
+                    }
+                ),
+            )
         }
     }
 }

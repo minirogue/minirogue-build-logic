@@ -3,8 +3,6 @@ package io.github.minirogue.plugin
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.gradle.AppPlugin
 import io.github.minirogue.plugin.android.configuration.configureAndroidApp
-import io.github.minirogue.plugin.configuration.AddScriptsTaskConfiguration
-import io.github.minirogue.plugin.configuration.UniversalConfiguration
 import io.github.minirogue.plugin.configuration.applyUniversalConfigurations
 import io.github.minirogue.plugin.metro.MetroConfigurable
 import io.github.minirogue.plugin.metro.MetroConfiguration
@@ -25,9 +23,7 @@ public class TestAppPlugin : Plugin<Project> {
                 target,
             )
 
-            applyUniversalConfigurations(
-                testAppExtension.universalConfiguration,
-            )
+            applyUniversalConfigurations()
             configureAndroidApp()
             testAppExtension.metro()
 
@@ -45,11 +41,4 @@ public open class MinirogueTestAppExtension(private val project: Project) :
     MetroConfigurable by MetroConfiguration(project) {
     // TODO replace with by-task DSL
     public val scriptsDirectory: DirectoryProperty = project.objects.directoryProperty()
-
-    internal val universalConfiguration = UniversalConfiguration(
-        useGradleCheckerTask = false,
-        addScriptsTaskConfiguration = AddScriptsTaskConfiguration(
-            scriptsDirectory,
-        ),
-    )
 }
