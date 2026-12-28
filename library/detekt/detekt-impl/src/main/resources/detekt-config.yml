@@ -22,6 +22,8 @@ style:
     active: false # overlaps with formatting>FinalNewline
   ForbiddenComment:
     active: false
+  UnnecessaryFullyQualifiedName:
+    active: true
 
 ktlint:
   Filename:
