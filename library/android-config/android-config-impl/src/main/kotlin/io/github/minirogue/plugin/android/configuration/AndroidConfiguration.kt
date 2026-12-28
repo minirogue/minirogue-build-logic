@@ -1,8 +1,6 @@
 package io.github.minirogue.plugin.android.configuration
 
 import com.android.build.api.dsl.ApplicationExtension
-import ext.generateProjectNamespace
-import ext.getDateAsVersionName
 import io.github.minirogue.plugin.COMPILE_SDK_MAJOR
 import io.github.minirogue.plugin.COMPILE_SDK_MINOR
 import io.github.minirogue.plugin.MIN_SDK

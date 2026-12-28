@@ -4,7 +4,6 @@ import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import com.android.build.gradle.api.KotlinMultiplatformAndroidPlugin
 import configuration.configureCreateSrc
 import configuration.configureTest
-import ext.generateProjectNamespace
 import io.github.minirogue.plugin.COMPILE_SDK_MAJOR
 import io.github.minirogue.plugin.COMPILE_SDK_MINOR
 import io.github.minirogue.plugin.MIN_SDK
