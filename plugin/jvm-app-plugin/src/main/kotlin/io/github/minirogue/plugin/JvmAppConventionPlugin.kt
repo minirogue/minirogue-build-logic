@@ -1,7 +1,5 @@
 package io.github.minirogue.plugin
 
-import io.github.minirogue.plugin.configuration.AddScriptsTaskConfiguration
-import io.github.minirogue.plugin.configuration.UniversalConfiguration
 import io.github.minirogue.plugin.configuration.applyUniversalConfigurations
 import io.github.minirogue.plugin.configuration.configureCompose
 import io.github.minirogue.plugin.configuration.configureSerialization
@@ -20,13 +18,13 @@ public class JvmAppConventionPlugin : Plugin<Project> {
                 apply("org.jetbrains.kotlin.jvm")
             }
 
-            val jvmAppExtension = extensions.create(
+            extensions.create(
                 "minirogue",
                 MinirogueJvmAppExtension::class.java,
                 target,
             )
 
-            applyUniversalConfigurations(jvmAppExtension.universalConfiguration)
+            applyUniversalConfigurations()
             configureJvm()
             tasks.named { it == CI_CHECK_TASK }.configureEach {
                 dependsOn("assemble")
@@ -40,12 +38,6 @@ public open class MinirogueJvmAppExtension(private val project: Project) :
     MetroConfigurable by MetroConfiguration(project) {
     // TODO replace with by-task DSL
     public val scriptsDirectory: DirectoryProperty = project.objects.directoryProperty()
-
-    internal val universalConfiguration = UniversalConfiguration(
-        addScriptsTaskConfiguration = AddScriptsTaskConfiguration(
-            scriptsDirectory,
-        ),
-    )
 
     public fun composeApp(mainClass: String, useHotReload: Boolean = false): Unit = project.configureCompose(
         desktopMainClass = mainClass,
