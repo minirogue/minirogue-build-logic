@@ -47,9 +47,9 @@ public class SettingsConventionPlugin : Plugin<Settings> {
                 AddScriptsTaskConfiguration(
                     objects.directoryProperty().apply {
                         set(
-                            layout.projectDirectory.dir("scripts")
+                            layout.projectDirectory.dir("scripts"),
                         )
-                    }
+                    },
                 ),
             )
         }
