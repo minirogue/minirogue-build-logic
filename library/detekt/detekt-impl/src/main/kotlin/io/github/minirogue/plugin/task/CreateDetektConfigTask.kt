@@ -17,7 +17,7 @@ internal open class CreateDetektConfigTask : DefaultTask() {
 
     @Input
     val normalizedProjectNamespace: Provider<String> = project.provider { project.generateProjectNamespace() }
-        .map { it.replace(".", "\\.")}
+        .map { it.replace(".", "\\.") }
 
     @TaskAction
     fun writeDetektConfig() {
