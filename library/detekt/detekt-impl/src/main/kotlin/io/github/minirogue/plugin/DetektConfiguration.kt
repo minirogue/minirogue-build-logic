@@ -19,16 +19,15 @@ public fun Project.configureDetekt() {
         "dev.detekt:detekt-rules-ktlint-wrapper:$DETEKT_VERSION",
     )
 
-
-        tasks.register(
-            CREATE_DETEKT_CONFIG_TASK,
-            CreateDetektConfigTask::class.java,
-        ) {
-            group = MINIROGUE_TASK_GROUP
-            description = "Creates a common detekt configuration file defined by convention plugin"
-        }
+    tasks.register(
+        CREATE_DETEKT_CONFIG_TASK,
+        CreateDetektConfigTask::class.java,
+    ) {
+        group = MINIROGUE_TASK_GROUP
+        description = "Creates a common detekt configuration file defined by convention plugin"
+    }
     tasks.withType(Detekt::class.java).configureEach {
-        dependsOn(tasks.named{ it == CREATE_DETEKT_CONFIG_TASK})
+        dependsOn(tasks.named { it == CREATE_DETEKT_CONFIG_TASK })
     }
 
     extensions.configure(DetektExtension::class.java) {

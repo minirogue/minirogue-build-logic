@@ -45,7 +45,12 @@ public class SettingsConventionPlugin : Plugin<Settings> {
             configureGitHubConfigTask()
             configureAddScriptsTask(
                 AddScriptsTaskConfiguration(
-                    objects.directoryProperty().apply { set(layout.projectDirectory.dir("scripts")) })
+                    objects.directoryProperty().apply {
+                        set(
+                            layout.projectDirectory.dir("scripts")
+                        )
+                    }
+                ),
             )
         }
     }

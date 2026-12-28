@@ -11,18 +11,18 @@ private const val ADD_SCRIPTS_TASK = "addScripts"
 public data class AddScriptsTaskConfiguration(val configuredScriptsDirectory: DirectoryProperty)
 
 internal fun Project.configureAddScriptsTask(configuration: AddScriptsTaskConfiguration) {
-        tasks.register(
-            ADD_SCRIPTS_TASK,
-            AddScriptsTask::class.java,
-        ) {
-            val configuredScriptsDirectory = configuration.configuredScriptsDirectory.convention(
-                project.layout.projectDirectory.dir(
-                    "scripts${File.separator}create-module",
-                ),
-            )
-            scriptsDirectory.set(configuredScriptsDirectory)
+    tasks.register(
+        ADD_SCRIPTS_TASK,
+        AddScriptsTask::class.java,
+    ) {
+        val configuredScriptsDirectory = configuration.configuredScriptsDirectory.convention(
+            project.layout.projectDirectory.dir(
+                "scripts${File.separator}create-module",
+            ),
+        )
+        scriptsDirectory.set(configuredScriptsDirectory)
 
-            group = MINIROGUE_TASK_GROUP
-            description = "Adds commonly useful scripts to the scripts directory."
-        }
+        group = MINIROGUE_TASK_GROUP
+        description = "Adds commonly useful scripts to the scripts directory."
+    }
 }

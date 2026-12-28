@@ -6,7 +6,6 @@ import org.gradle.api.tasks.Exec
 
 internal const val CLEAR_EMPTY_DIRS_TASK_NAME = "clearEmptyDirs"
 
-
 internal fun Project.configureRootClean() {
     val clearEmptyDirsTask = tasks.register(
         CLEAR_EMPTY_DIRS_TASK_NAME,

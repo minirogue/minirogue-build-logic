@@ -17,7 +17,7 @@ public class AndroidAppConventionPlugin : Plugin<Project> {
                 apply(AppPlugin::class.java)
             }
 
-             extensions.create(
+            extensions.create(
                 "minirogue",
                 MinirogueAndroidAppExtension::class.java,
                 target,

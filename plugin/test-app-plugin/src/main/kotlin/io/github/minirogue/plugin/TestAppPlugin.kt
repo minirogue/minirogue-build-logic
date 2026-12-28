@@ -23,8 +23,7 @@ public class TestAppPlugin : Plugin<Project> {
                 target,
             )
 
-            applyUniversalConfigurations(
-            )
+            applyUniversalConfigurations()
             configureAndroidApp()
             testAppExtension.metro()
 
@@ -42,5 +41,4 @@ public open class MinirogueTestAppExtension(private val project: Project) :
     MetroConfigurable by MetroConfiguration(project) {
     // TODO replace with by-task DSL
     public val scriptsDirectory: DirectoryProperty = project.objects.directoryProperty()
-
 }
