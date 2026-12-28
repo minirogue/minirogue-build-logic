@@ -1,6 +1,6 @@
 package io.github.minirogue.plugin.configuration
 
-import ext.isMultiplatform
+import io.github.plugin.ext.isMultiplatform
 import io.github.plugin.task.configureNamed
 import org.gradle.api.Project
 import org.jetbrains.compose.ComposeExtension

@@ -4,13 +4,13 @@ import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import com.android.build.gradle.api.KotlinMultiplatformAndroidPlugin
 import configuration.configureCreateSrc
 import configuration.configureTest
-import ext.addToCIChecks
-import ext.generateProjectNamespace
 import io.github.minirogue.plugin.COMPILE_SDK_MAJOR
 import io.github.minirogue.plugin.COMPILE_SDK_MINOR
 import io.github.minirogue.plugin.MIN_SDK
 import io.github.minirogue.plugin.configureJvm
 import io.github.minirogue.plugin.task.SourceType
+import io.github.plugin.ext.addToCIChecks
+import io.github.plugin.ext.generateProjectNamespace
 import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget

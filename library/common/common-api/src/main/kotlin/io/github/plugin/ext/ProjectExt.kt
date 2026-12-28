@@ -1,4 +1,4 @@
-package ext
+package io.github.plugin.ext
 
 import io.github.plugin.task.CI_CHECK_TASK
 import io.github.plugin.task.configureNamed
@@ -18,10 +18,10 @@ private val Project.modulePath
     get() = path.split(":").drop(1).filter { it != "public" }
 
 public fun Project.generateProjectNamespace(): String = "io.github.minirogue." +
-        rootProject.name.lowercase().replace("-", ".") +
-        modulePath.joinToString(separator = ".", prefix = ".")
-            .replace("-", ".")
-            .trimEnd { it == ".".first() }
+    rootProject.name.lowercase().replace("-", ".") +
+    modulePath.joinToString(separator = ".", prefix = ".")
+        .replace("-", ".")
+        .trimEnd { it == ".".first() }
 
 public fun Project.generateResourcePrefix(): String = modulePath.first { it != "feature" && it != "library" }
     .replace("-", "_") + "_"

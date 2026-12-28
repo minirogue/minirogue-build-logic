@@ -101,7 +101,7 @@ public class SelfPlugin : Plugin<Project> {
                 it.contains(
                     "mavenLocal",
                     ignoreCase = true,
-                )
+                ) || it.contains("ciCheck", ignoreCase = true)
             }
         ) {
             "-local"
