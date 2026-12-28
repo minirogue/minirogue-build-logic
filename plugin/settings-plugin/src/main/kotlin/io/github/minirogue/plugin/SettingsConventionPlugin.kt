@@ -1,11 +1,13 @@
 package io.github.minirogue.plugin
 
 import com.gradle.develocity.agent.gradle.DevelocityPlugin
+import configuration.configureGitHubConfigTask
+import io.github.plugin.task.CI_CHECK_TASK
+import io.github.plugin.task.MINIROGUE_TASK_GROUP
 import org.gradle.api.Plugin
 import org.gradle.api.initialization.Settings
 import org.gradle.kotlin.dsl.develocity
 import org.gradle.toolchains.foojay.FoojayToolchainsConventionPlugin
-import kotlin.jvm.java
 
 public class SettingsConventionPlugin : Plugin<Settings> {
     override fun apply(target: Settings): Unit = with(target) {
@@ -29,5 +31,13 @@ public class SettingsConventionPlugin : Plugin<Settings> {
         }
 
         enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
+        gradle.rootProject {
+            tasks.register(CI_CHECK_TASK) {
+                group = MINIROGUE_TASK_GROUP
+                description = CI_CHECK_TASK
+            }
+            configureGitHubConfigTask()
+        }
     }
 }
