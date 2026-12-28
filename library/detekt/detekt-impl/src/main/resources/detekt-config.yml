@@ -6,6 +6,9 @@ config:
 naming:
   FunctionNaming:
     ignoreAnnotated: [ 'Composable' ]
+  PackageNaming:
+    packagePattern: REPLACE-ME-WITH-PACKAGE-PATTERN
+
 style:
   UnusedImport:
     active: true

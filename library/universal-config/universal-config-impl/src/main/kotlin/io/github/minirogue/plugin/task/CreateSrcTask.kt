@@ -1,6 +1,6 @@
 package io.github.minirogue.plugin.task
 
-import ext.generateProjectNamespace
+import io.github.plugin.ext.generateProjectNamespace
 import org.gradle.api.DefaultTask
 import org.gradle.api.tasks.OutputDirectories
 import org.gradle.api.tasks.TaskAction
