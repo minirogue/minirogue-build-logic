@@ -1,8 +1,6 @@
 package io.github.minirogue.plugin
 
 import configuration.configureTest
-import io.github.minirogue.plugin.configuration.AddScriptsTaskConfiguration
-import io.github.minirogue.plugin.configuration.UniversalConfiguration
 import io.github.minirogue.plugin.configuration.applyUniversalConfigurations
 import io.github.minirogue.plugin.configuration.configureCompose
 import io.github.minirogue.plugin.configuration.configureKotlinMultiplatformAndroid
@@ -32,7 +30,7 @@ public class KotlinMultiplatformLibraryConventionPlugin : Plugin<Project> {
                 target,
             )
 
-            applyUniversalConfigurations(kmpExtension.universalConfiguration)
+            applyUniversalConfigurations()
             configureTest(SourceType.CommonMultiplatform)
         }
     }
@@ -42,13 +40,6 @@ public open class MinirogueMultiplatformLibraryExtension(private val project: Pr
     MetroConfigurable by MetroConfiguration(project) {
     // TODO replace with by-task DSL
     public val scriptsDirectory: DirectoryProperty = project.objects.directoryProperty()
-
-    internal val universalConfiguration = UniversalConfiguration(
-        useGradleCheckerTask = false,
-        addScriptsTaskConfiguration = AddScriptsTaskConfiguration(
-            scriptsDirectory,
-        ),
-    )
 
     public fun platforms(action: Action<PlatformConfig>) {
         action.execute(PlatformConfig(project))

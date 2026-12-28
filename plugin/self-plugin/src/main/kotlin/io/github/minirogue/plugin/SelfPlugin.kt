@@ -1,7 +1,5 @@
 package io.github.minirogue.plugin
 
-import io.github.minirogue.plugin.configuration.AddScriptsTaskConfiguration
-import io.github.minirogue.plugin.configuration.UniversalConfiguration
 import io.github.minirogue.plugin.configuration.applyUniversalConfigurations
 import io.github.minirogue.plugin.metro.MetroConfigurable
 import io.github.minirogue.plugin.metro.MetroConfiguration
@@ -58,17 +56,7 @@ public class SelfPlugin : Plugin<Project> {
                 }
             }
 
-            val scriptsDirectory = objects.directoryProperty().apply {
-                set(
-                    rootProject.layout.projectDirectory.dir("scripts"),
-                )
-            }
-            applyUniversalConfigurations(
-                UniversalConfiguration(
-                    false,
-                    AddScriptsTaskConfiguration(scriptsDirectory),
-                ),
-            )
+            applyUniversalConfigurations()
 
             tasks.named { it == CI_CHECK_TASK }.configureEach {
                 dependsOn("test")

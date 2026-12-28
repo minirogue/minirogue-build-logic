@@ -11,9 +11,7 @@ private const val ADD_SCRIPTS_TASK = "addScripts"
 public data class AddScriptsTaskConfiguration(val configuredScriptsDirectory: DirectoryProperty)
 
 internal fun Project.configureAddScriptsTask(configuration: AddScriptsTaskConfiguration) {
-    if (rootProject.tasks.none { it.name == ADD_SCRIPTS_TASK }) {
-        // Creates single instance of this task in root project
-        rootProject.tasks.register(
+        tasks.register(
             ADD_SCRIPTS_TASK,
             AddScriptsTask::class.java,
         ) {
@@ -27,5 +25,4 @@ internal fun Project.configureAddScriptsTask(configuration: AddScriptsTaskConfig
             group = MINIROGUE_TASK_GROUP
             description = "Adds commonly useful scripts to the scripts directory."
         }
-    }
 }

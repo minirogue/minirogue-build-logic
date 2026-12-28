@@ -11,19 +11,12 @@ import io.github.plugin.task.MINIROGUE_TASK_GROUP
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.HasConfigurableKotlinCompilerOptions
 
-public data class UniversalConfiguration(
-    @Deprecated("I wasn't really using this")
-    val useGradleCheckerTask: Boolean = true,
-    val addScriptsTaskConfiguration: AddScriptsTaskConfiguration,
-)
-
-public fun Project.applyUniversalConfigurations(universalConfiguration: UniversalConfiguration) {
+public fun Project.applyUniversalConfigurations() {
     createCustomAggregateTasks()
     configureDetekt()
     configureCreateSrc(
         if (isMultiplatform()) SourceType.CommonMultiplatform else SourceType.SinglePlatform,
     )
-    configureAddScriptsTask(universalConfiguration.addScriptsTaskConfiguration)
     extensions.configure(HasConfigurableKotlinCompilerOptions::class.java) {
         compilerOptions {
             freeCompilerArgs.add("-Xexpect-actual-classes")
