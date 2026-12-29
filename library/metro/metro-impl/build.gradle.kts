@@ -3,5 +3,5 @@ plugins {
 }
 
 dependencies {
-    implementation(libs.metro.gradlePlugin)
+    compileOnly(libs.metro.gradlePlugin)
 }

@@ -10,11 +10,10 @@ minirogue {
 }
 
 dependencies {
-    //TODO compileOnly
     compileOnly(libs.kotlin.gradlePlugin)
-    implementation(libs.android.gradlePlugin)
+    compileOnly(libs.android.gradlePlugin)
     implementation(libs.room.gradlePlugin)
-    implementation(libs.ksp.gradlePlugin)
+    compileOnly(libs.ksp.gradlePlugin)
 
     implementation(projects.library.common.commonApi)
     implementation(projects.library.universalConfig.universalConfigImpl)

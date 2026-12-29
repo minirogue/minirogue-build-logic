@@ -3,7 +3,6 @@ plugins {
 }
 
 dependencies {
-    // TODO compileOnly
     implementation(libs.compose.compilerGradlePlugin)
     implementation(libs.compose.gradlePlugin)
     implementation(libs.compose.hotReloadGradlePlugin)

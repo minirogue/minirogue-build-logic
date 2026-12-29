@@ -69,12 +69,12 @@ public class SelfPlugin : Plugin<Project> {
     }
 
     private fun Project.addVersionSource() {
-        val versionSourcetask = tasks.register<GenerateVersionConstantsTask>(
+        val versionSourceTask = tasks.register<GenerateVersionConstantsTask>(
             "generatePluginVersionSource",
         )
         kotlinExtension.sourceSets.named { it == "main" }.configureEach {
             generatedKotlin.srcDir(
-                versionSourcetask.map { it.generatedVersionSourceDir },
+                versionSourceTask.map { it.generatedVersionSourceDir },
             )
         }
         tasks.withType<KotlinCompile>().configureEach {
