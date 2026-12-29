@@ -1,6 +1,6 @@
 package io.github.minirogue.plugin.configuration
 
-import ext.isMultiplatform
+import io.github.plugin.ext.isMultiplatform
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.kotlinExtension
 import org.jetbrains.kotlinx.serialization.gradle.SerializationGradleSubplugin

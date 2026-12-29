@@ -1,9 +1,9 @@
 package io.github.minirogue.plugin.configuration
 
 import configuration.configureCreateSrc
-import ext.isMultiplatform
 import io.github.minirogue.plugin.configureDetekt
 import io.github.minirogue.plugin.task.SourceType
+import io.github.plugin.ext.isMultiplatform
 import io.github.plugin.task.CI_CHECK_DESCRIPTION
 import io.github.plugin.task.CI_CHECK_TASK
 import io.github.plugin.task.MINIROGUE_CHECK_TASK

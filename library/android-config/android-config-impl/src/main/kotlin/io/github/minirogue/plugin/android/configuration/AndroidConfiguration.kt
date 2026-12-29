@@ -1,12 +1,12 @@
 package io.github.minirogue.plugin.android.configuration
 
 import com.android.build.api.dsl.ApplicationExtension
-import ext.generateProjectNamespace
-import ext.getDateAsVersionName
 import io.github.minirogue.plugin.COMPILE_SDK_MAJOR
 import io.github.minirogue.plugin.COMPILE_SDK_MINOR
 import io.github.minirogue.plugin.MIN_SDK
 import io.github.minirogue.plugin.TARGET_SDK
+import io.github.plugin.ext.generateProjectNamespace
+import io.github.plugin.ext.getDateAsVersionName
 import io.github.plugin.task.CI_CHECK_TASK
 import org.gradle.api.JavaVersion
 import org.gradle.api.Project
